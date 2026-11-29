@@ -147,7 +147,9 @@
     refresh();
     var frag = document.createDocumentFragment();
     renderChildren(tplRoot, frag, root, bindings, false);
+    mount.textContent = '';
     mount.appendChild(frag);
+    mount.removeAttribute('data-pre');
 
     var pending = false;
     comp.__update = function () { refresh(); bindings.forEach(function (f) { f(); }); };
